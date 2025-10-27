@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>PL/SQLogger</title>
+  
+</head>
+
+<body>
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="header-section">
+            <h1>PL/SQL Substituidor e gerador de LOGs</h1>
+            <h5>Gere strings SQL para seus logs usando pares de valores-chave JSON</h5>
+            <nav class="nav justify-content-center mt-3">
+                <a class="nav-link active" href="#">PL/SQLogger</a>
+                <a class="nav-link" href="sqlog_generator.html">Gerador</a>
+                <a class="nav-link" href="sqlog_replacer.html">Substituidor</a>
+            </nav>
+            </div>
+            
+            <div class="content-section">
+            <h2>PL/SQLogger <span class="badge badge-secondary">New</span></h2>
+            <h5 class="mb-4">Gere logs para seu código SQL, simule e substitua rapidamente variáveis ​​para teste!</h5>
+            
+            <h5 class="text-primary">Gerarador de LOGs </h5>
+            <ul>
+                <li>Vá para aba Gerador</li>
+                <li>Copie seu código e cole-o no campo de entrada SQL</li>
+                <li>Use a opção 'Pesquisar prefixo/sufixo' para procurar as variáveis ​​no código clicando em 'Verificar'</li>
+                <li>Escaneie e escolha as variáveis ​​desejadas na seleção múltipla e clique em Gerar.</li>
+                <li>Aplique a string gerada a este trecho de código:</li>
+            </ul>
+            
+            <textarea class="form-control mb-5" rows="4">
+                if (nm_usuario_p = 'youruser') then
+                    gravar_log_tasy(33333, *COLE A STRING GERADA AQUI*
+                    ,nm_usuario_p);
+                end if;
+            </textarea>
+            
+            <ul>
+                <li><strong>Tip 1:</strong> Troque 33333 por um código de log específico de 5 dígitos para rastrear seu log</li>
+                <li><strong>Tip 2:</strong> Troque 'youruser' por um nome de usuário válido</li>
+            </ul>
+            
+            <ul>
+                <li>Aplique o snippet de log ao seu objeto.</li>
+                <li>Simule seu caso...</li>
+            </ul>
+            
+            <h5 class="text-primary mt-4">Obtenha os logs pelo seu código</h5>
+            <ul>
+                <li>Obtenha seus registros de log:</li>
+            </ul>
+            
+            <textarea class="form-control mb-3" rows="4">
+                select * 
+                from log_tasy
+                where cd_log = :cd_log
+                and nm_usuario = :nm_usuario_p
+                and dt_atualizacao between sysdate-1 and sysdate;
+            </textarea>
+            
+            <h5 class="text-primary">Salve seus logs (opcional)</h5>
+            <ul>
+                <li>Salve seus logs para usar o campo ds_log:</li>
+                <ul>
+                <li><strong>Tip:</strong> Dica: use o tipo de arquivo JSON</li>
+                </ul>
+                <li>Use o campo ds_log para o próximo passo...</li>
+                <ul>
+                <li><strong>Tip:</strong> Dica: formate o JSON com VSCode ou https://jsonformatter.curiousconcept.com/</li>
+                </ul>
+            </ul>
+            
+            <h5 class="text-primary">Substitua suas variáveis ​​SQL pelos valores JSON</h5>
+            <ul>
+                <li>Vá para aba Substituidor</li>
+                <li>Copie o campo ds_log de um registro</li>
+                <li>Cole-o no campo JSON Input</li>
+                <li>Certifique-se de que o SQL que você obteve as variáveis está no campo SQL Input</li>
+                <li>Clique em substituir</li>
+                <li>Use o código gerado no campo SQL Output para ver o que está acontecendo :)</li>
+            </ul>
+            </div>
+            
+            <div class="footer-section">
+                <div class="row">
+                    <div class="col-md-6 text-md-right">By: Jackson Buzzano</div>
+                    <div class="col-md-6 text-md-left">@jacksonbuzzano</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>PL/SQLogger</title>
+</head>
+
+<body>
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="header-section">
+                <h1>PL/SQL Gerador de LOGs</h1>
+                <h5>Substitua suas variáveis ​​SQL pelos valores JSON</h5>
+                <nav class="nav justify-content-center mt-3">
+                    <a class="nav-link" href="index.html">PL/SQLogger</a>
+                    <a class="nav-link active" href="#">Gerador</a>
+                    <a class="nav-link" href="sqlog_replacer.html" onclick="$('#sqlInput').val() ? setCookie('sqlInput='+encodeURI($('#sqlInput').val())):'#'">Substituidor</a>
+                </nav>
+            </div>
+            <div class="content-section">
+                <div class="offset-md-0 col-md-12">
+                    <div class="form-inline" action="#">
+                        <fieldset class="form-group col-md-6">
+                        <div class="row">
+                            <legend class="col-form-label col-sm-2 pt-0">Variáveis</legend>
+                            <div class="col-sm-10">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="filterSide" id="filterSide" value="ends" checked>
+                                    <label class="sql-generator" for="endsWith">
+                                    Termina com
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="filterSide" id="filterSide" value="starts">
+                                    <label class="sql-generator" for="startsWith">
+                                    Começa com
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        </fieldset>
+                        <div class="form-group col-md-6">
+                            <label class="sql-generator" for="searchFor">Pesquisar por prefixo/sufixo:</label>
+                            <input type="text" class="form-control" id="searchFor" placeholder="Pesquisar...">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="sqlInput">SQL entrda</label>
+                            <textarea class="form-control" id="sqlInput" rows="14" cols="100%"
+                                placeholder="Coloque seu SQL aqui..."></textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="log_string">SQL Log String</label>
+                            <textarea class="form-control" id="log_string" rows="14" cols="100%"
+                                placeholder="Analise seu SQL, escolha suas variáveis ​​e clique em Gerar!"></textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label class="sql-generator" for="sqlVariables">Variáveis:</label>
+                            <select class=" col-md-12" multiple class="form-control" id="sqlVariables"></select>
+                        </div>
+
+                    </div>
+                    <div class="offset-md-2 col-md-2 btn btn-warning" onclick="clearVars()">Limpar variáveis</div>
+                    <div class="offset-md-0 col-md-2 btn btn-primary" onclick="btnScan()">Digitalizar</div>
+                    <div class="offset-md-0 col-md-2 btn btn-success" onclick="generate()">Gerar</div>
+                    <div class="offset-md-0 col-md-2 btn btn-primary" onclick="copiarConteudoTextarea()">copiar</div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <div class="row">
+                    <div class="col-md-6 text-md-right">By: Jackson Buzzano</div>
+                    <div class="col-md-6 text-md-left">@jacksonbuzzano</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  <!-- Optional JavaScript -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+  <script src="js/funcoes_generator.js"></script>
+</body>
+
+</html>
